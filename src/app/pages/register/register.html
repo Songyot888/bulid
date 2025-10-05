@@ -1,0 +1,29 @@
+<div class="main-container">
+  <div class="header">
+    <app-header></app-header>
+  </div>
+  
+  <div class="form-container">
+    <div class="register-card">
+      <h2 class="form-title">Register</h2>
+
+      <div class="form-content">
+        <div class="form-group">
+          <input type="text" placeholder="Username" [(ngModel)]="username" />
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email" [(ngModel)]="email" />
+        </div>
+        <div class="form-group">
+          <input type="password" placeholder="Password" [(ngModel)]="password" />
+        </div>
+        <div class="form-group">
+          <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" />
+        </div>
+
+
+        <button class="register-button" (click)="onRegister()">Register</button>
+      </div>
+    </div>
+  </div>
+</div>

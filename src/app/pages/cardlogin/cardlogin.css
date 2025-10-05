@@ -1,0 +1,137 @@
+.main-container {
+  min-height: 60vh;
+  width: 100%;
+
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 190px;
+}
+
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.register-card {
+  padding: 0; /* ลบ padding หลักออก */
+  border-radius: 20px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  
+  /* ใส่ภาพพื้นหลังตัวละคร */
+  background: url('/asset/bg-login.png') center top no-repeat; 
+  background-size: cover; 
+  position: relative; 
+}
+
+/* เพิ่ม Overlay สีดำโปร่งแสงทับภาพพื้นหลัง */
+.register-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* สีดำโปร่งแสง */
+  border-radius: 20px;
+  z-index: 0; /* ให้อยู่ด้านหลังเนื้อหา */
+}
+
+/* หัวข้อ Register ที่มี Text Shadow */
+.form-title {
+  color: white; 
+  font-size: 2.5em; 
+  font-weight: bold;
+  padding: 10px 0;
+  margin-top: 20px;
+  margin-bottom: 0; /* กำหนดระยะห่างใหม่ */
+  /* เอฟเฟกต์ 3 มิติ */
+  text-shadow: 
+    2px 2px 0 #ff007f, 
+    -2px -2px 0 #1a4fba; 
+  z-index: 2; /* ให้อยู่ด้านบนสุด */
+}
+
+/* ส่วนเนื้อหาทั้งหมดที่อยู่ด้านบน Overlay และภาพพื้นหลัง */
+.form-content {
+  width: 100%;
+  padding: 30px; 
+  padding-top: 0; /* ไม่ต้องมี padding ด้านบนมากนัก */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1; /* ให้อยู่ด้านบน Overlay */
+}
+
+.form-group {
+  width: 6  0%;
+  margin-bottom: 15px;
+  margin-right: 40px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 25px; 
+  border: none;
+  outline: none;
+  /* สีพื้นหลังสีเทาอ่อนตามภาพ */
+  background-color: #d1d1d1; 
+  color: #333;
+}
+
+/* Custom Input Type File */
+.file-input-group {
+  position: relative;
+  width: 100%;
+  height: 45px; /* ความสูงเท่ากับ input อื่นๆ */
+  margin-bottom: 20px;
+}
+
+.custom-file-input {
+  /* ซ่อน input file จริง */
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 10; 
+}
+
+.file-upload-label {
+  /* สไตล์ของ Label ที่จะแสดงเป็นปุ่ม "Choose File" */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* จัดให้อยู่ตรงกลางตามภาพ */
+  width: 58%;
+  height: 34%;
+  padding: 12px 20px;
+  border-radius: 25px;
+  background-color: #d1d1d1; 
+  color: #333;
+  cursor: pointer;
+  font-weight: normal;
+  margin-left: 75px;
+}
+
+.login-button {
+  width: 50%;
+  padding: 12px;
+  border-radius: 25px;
+  /* สีน้ำเงินเข้ม */
+  background-color: #1a4fba; 
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  border: none;
+}

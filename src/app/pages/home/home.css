@@ -1,0 +1,15 @@
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: rgb(41, 31, 61);
+
+  position: relative; /* ✅ สำคัญ ต้องมี */
+}
+
+app-header {
+  position: absolute; /* ให้ลอย */
+  z-index: 10;        /* ให้ซ้อน */
+}
+
