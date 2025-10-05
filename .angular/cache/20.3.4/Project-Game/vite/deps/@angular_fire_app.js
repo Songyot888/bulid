@@ -26,8 +26,8 @@ import {
   provideFirebaseApp,
   registerVersion2 as registerVersion,
   setLogLevel
-} from "./chunk-SBDGYDGF.js";
-import "./chunk-JF6L2SFI.js";
+} from "./chunk-NRXSSA2F.js";
+import "./chunk-BBOHXPHV.js";
 import "./chunk-46DXP6YY.js";
 export {
   FirebaseApp,

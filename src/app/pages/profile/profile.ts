@@ -13,6 +13,7 @@ import {
   where,
   getDocs,
 } from '@angular/fire/firestore';
+import { getDownloadURL, getStorage, ref, uploadBytes } from '@angular/fire/storage';
 
 @Component({
   selector: 'app-profile',
@@ -112,49 +113,45 @@ export class Profile {
 
   // --- Handle file upload ---
   async onFileChange(event: any) {
-    const file = event.target.files[0];
-    if (!file) {
-      return;
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const storage = getStorage();
+    const filePath = `avatars/${this.userId}_${Date.now()}`;
+    const fileRef = ref(storage, filePath);
+
+    // อัปโหลดไฟล์ไป Firebase Storage
+    await uploadBytes(fileRef, file);
+
+    // ดึง URL ของไฟล์ที่อัปโหลดสำเร็จ
+    const downloadURL = await getDownloadURL(fileRef);
+    this.avatarUrl = downloadURL;
+
+    // บันทึก URL ลง Firestore
+    if (this.userId) {
+      const userDocRef = doc(this.firestore, 'users', this.userId);
+      await setDoc(
+        userDocRef,
+        { avatar: downloadURL },
+        { merge: true }
+      );
     }
 
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const response = await fetch(this.constants.API_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await response.json();
-      const imageUrl = this.constants.API_ENDPOINT + data.filename;
-      this.avatarUrl = imageUrl;
-
-      if (this.userId) {
-        const userDocRef = doc(this.firestore, 'users', this.userId);
-        await setDoc(
-          userDocRef,
-          {
-            avatar: imageUrl,
-          },
-          { merge: true }
-        );
-      }
-
-      // Update localStorage
-      const userData = localStorage.getItem('user');
-      if (userData) {
-        const user = JSON.parse(userData);
-        user.avatar = imageUrl;
-        localStorage.setItem('user', JSON.stringify(user));
-      }
-
-      alert('อัปโหลดรูปภาพสำเร็จ');
-    } catch (error) {
-      console.error('เกิดข้อผิดพลาด:', error);
-      alert('อัปโหลดไม่สำเร็จ');
+    // อัปเดต localStorage ด้วย URL ใหม่
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      const user = JSON.parse(userData);
+      user.avatar = downloadURL;
+      localStorage.setItem('user', JSON.stringify(user));
     }
+
+    alert('✅ อัปโหลดรูปภาพสำเร็จ');
+  } catch (error) {
+    console.error('เกิดข้อผิดพลาด:', error);
+    alert('❌ อัปโหลดไม่สำเร็จ');
   }
+}
 
   // --- Navigate back ---
   onBack() {

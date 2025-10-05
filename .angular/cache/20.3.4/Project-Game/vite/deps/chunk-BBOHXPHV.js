@@ -30308,8 +30308,6 @@ var REQUEST_CONTEXT = new InjectionToken(typeof ngDevMode === "undefined" || ngD
 });
 
 export {
-  setCurrentInjector,
-  SIGNAL,
   __rest,
   Subscription,
   pipe,
@@ -30353,6 +30351,8 @@ export {
   switchMap,
   takeUntil,
   tap,
+  setCurrentInjector,
+  SIGNAL,
   setAlternateWeakRefImpl,
   Version,
   VERSION,
@@ -30889,4 +30889,4 @@ export {
    * found in the LICENSE file at https://angular.dev/license
    *)
 */
-//# sourceMappingURL=chunk-JF6L2SFI.js.map
+//# sourceMappingURL=chunk-BBOHXPHV.js.map
